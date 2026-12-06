@@ -1,0 +1,25 @@
+@startuml
+title Casos de uso - Control de Medallero de Olimpiada
+left to right direction
+
+actor "Organizador" as Org
+
+rectangle "Sistema de Control de Medallero" {
+  usecase "Registrar participante" as UC1
+  usecase "Mostrar participantes" as UC2
+  usecase "Mostrar medallero por\nunidad educativa" as UC3
+  usecase "Buscar participantes\npor area" as UC4
+  usecase "Guardar registros\nen archivo" as UC5
+  usecase "Cargar registros\ndesde archivo" as UC6
+}
+
+Org --> UC1
+Org --> UC2
+Org --> UC3
+Org --> UC4
+
+UC1 ..> UC5 : <<include>>
+UC2 ..> UC6 : <<include>>
+UC3 ..> UC6 : <<include>>
+UC4 ..> UC6 : <<include>>
+@enduml
